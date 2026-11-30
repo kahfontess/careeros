@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "updatedAt": null,
+  "profile": {
+    "name": "",
+    "email": "",
+    "english": "",
+    "educationCurrent": "",
+    "availability": "",
+    "notes": "",
+    "reviewedAt": null
+  },
+  "jobs": [],
+  "inbox": [],
+  "events": [],
+  "lastRefresh": null,
+  "integrations": {
+    "gmail": {"connected": false, "lastCheckedAt": null},
+    "calendar": {"connected": false, "lastCheckedAt": null, "availability": {"busy": []}}
+  }
+}

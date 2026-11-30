@@ -1,0 +1,1 @@
+{"name":"careeros-local","version":"0.1.0","private":true,"type":"module","scripts":{"setup":"node scripts/init-data.mjs","start":"node server.mjs","refresh":"node cli.mjs refresh","test":"node --test tests/core.test.mjs"},"engines":{"node":">=20"}}

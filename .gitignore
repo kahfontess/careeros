@@ -1,0 +1,12 @@
+data/
+resumes/
+.env
+.env.*
+!.env.example
+# Relatorios e instrucoes pessoais da instalacao original.
+LEIA-ME.md
+VERIFICACAO.md
+PLANO-PIXEL-OFFICE.md
+*backup*.json
+*.log
+node_modules/
