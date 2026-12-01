@@ -1,0 +1,18 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const output=path.join(root,'dist');
+await fs.mkdir(output,{recursive:true});
+let html=await fs.readFile(path.join(root,'public/index.html'),'utf8');
+html=html.replace('href="/style.css"','href="./style.css"').replace('<script src="/app.js" defer></script>','<script type="module" src="./demo.mjs"></script>').replace('href="/"','href="./"').replace('Espaço pessoal · local','Demonstração · dados fictícios').replace('<main id="main"','<div class="demo-banner" role="note">DEMONSTRAÇÃO — vagas e perfil fictícios. Dados neste navegador; sem busca real, envio de candidaturas, Gmail ou Calendar. Não informe dados pessoais.</div><main id="main"');
+await fs.writeFile(path.join(output,'index.html'),html);
+await fs.copyFile(path.join(root,'public/app.js'),path.join(output,'app.js'));
+const css=await fs.readFile(path.join(root,'public/style.css'),'utf8');
+await fs.writeFile(path.join(output,'style.css'),css+'\n.demo-banner{padding:14px 32px;background:#fff1cc;color:#5c461d;font-size:12px;line-height:1.7;border-bottom:1px solid #e5d39f}.demo-error{padding:35px;color:#8a3434}\n');
+await fs.copyFile(path.join(root,'demo/model.mjs'),path.join(output,'demo-model.mjs'));
+await fs.copyFile(path.join(root,'demo/main.mjs'),path.join(output,'demo.mjs'));
+const files=(await fs.readdir(output)).sort();
+const expected=['app.js','demo-model.mjs','demo.mjs','index.html','style.css'].sort();
+if(JSON.stringify(files)!==JSON.stringify(expected))throw Error('A pasta dist deve conter somente os cinco arquivos públicos da demonstração. Confira seu conteúdo antes de publicar.');
+console.log('Demonstração gerada com dados fictícios. Nenhum arquivo de data/ ou resumes/ foi lido.');

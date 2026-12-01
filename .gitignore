@@ -10,3 +10,4 @@ PLANO-PIXEL-OFFICE.md
 *backup*.json
 *.log
 node_modules/
+dist/
