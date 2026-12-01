@@ -4,6 +4,8 @@ Projeto pessoal de Carlos Eduardo Fontes Camacho para organizar a busca de oport
 
 **Não envia candidaturas, mensagens ou convites automaticamente.** O usuário revisa cada oportunidade e registra suas decisões. O painel não autentica contas do Gmail ou do Google Calendar.
 
+[Abrir demonstração com dados fictícios](https://kahfontess.github.io/careeros/) · [Verificação da publicação](docs/DEMO.md).
+
 ## Aplicação local e demonstração pública
 
 | Versão | Dados | O que executa |
